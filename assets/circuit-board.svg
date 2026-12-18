@@ -1,0 +1,36 @@
+<circle cx="100" cy="100" r="6" fill="#39ff14">
+    <animate
+        attributeName="opacity"
+        values="1;0.1;1"
+        dur="2s"
+        repeatCount="indefinite"
+    />
+</circle>
+
+<path
+    d="M0 50 H100 L150 100 H250"
+    stroke="#b08d57"
+    fill="none"
+/>
+
+<circle r="3" fill="#39ff14">
+    <animateMotion
+        dur="2s"
+        repeatCount="indefinite"
+        path="M0 50 H100 L150 100 H250"
+    />
+</circle>
+
+<defs>
+    <filter id="glow">
+        <feGaussianBlur stdDeviation="4"/>
+    </filter>
+</defs>
+
+<circle
+    cx="100"
+    cy="100"
+    r="10"
+    fill="#39ff14"
+    filter="url(#glow)"
+/>
