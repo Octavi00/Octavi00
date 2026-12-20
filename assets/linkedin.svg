@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="64" height="64"
+     viewBox="0 0 64 64">
+
+    <defs>
+        <filter id="glow">
+            <feGaussianBlur stdDeviation="3"/>
+        </filter>
+    </defs>
+
+    <!-- Animated blue glow -->
+    <rect x="8" y="8"
+          width="48" height="48"
+          rx="5"
+          fill="#0077b5"
+          filter="url(#glow)">
+
+        <animate
+            attributeName="opacity"
+            values="0.1;1;0.1"
+            dur="4s"
+            repeatCount="indefinite"/>
+
+    </rect>
+
+    <!-- LinkedIn square -->
+    <rect x="8" y="8"
+          width="48" height="48"
+          rx="5"
+          fill="#0077b5">
+
+        <animate
+            attributeName="fill"
+            values="#00466b;#0077b5;#00466b"
+            dur="4s"
+            repeatCount="indefinite"/>
+
+    </rect>
+
+    <!-- LinkedIn lettering -->
+    <text x="32" y="46"
+          font-family="Arial, sans-serif"
+          font-size="38"
+          font-weight="bold"
+          text-anchor="middle"
+          fill="white">in</text>
+
+</svg>

@@ -1,20 +1,285 @@
+
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="800" height="200"
-     viewBox="0 0 800 200">
+     width="800" height="260"
+     viewBox="0 0 800 260">
 
-    <rect width="800" height="200"
-          rx="10" fill="#0d1117"/>
+    <!-- ========================= -->
+    <!-- DEFINITIONS               -->
+    <!-- ========================= -->
 
-    <circle cx="400" cy="100"
-            r="15" fill="#39ff14">
+    <defs>
+        <pattern id="grid" width="20" height="20"
+                 patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.8"
+                    fill="#254039"/>
+        </pattern>
 
-        <animate
-            attributeName="opacity"
-            values="1;0.1;1"
-            dur="2s"
-            repeatCount="indefinite"
-        />
+        <filter id="glow">
+            <feGaussianBlur stdDeviation="5"/>
+        </filter>
+    </defs>
 
-    </circle>
+
+    <!-- ========================= -->
+    <!-- PCB BACKGROUND            -->
+    <!-- ========================= -->
+
+    <rect width="800" height="260"
+          rx="10" fill="#0b1517"/>
+
+    <rect width="800" height="260"
+          rx="10" fill="url(#grid)"/>
+
+
+    <!-- ========================= -->
+    <!-- COPPER TRACES             -->
+    <!-- ========================= -->
+
+    <g stroke="#a68b55"
+       stroke-width="2"
+       fill="none">
+
+        <!-- Left traces -->
+        <path d="M30 50 H180 L240 110 H340"/>
+        <path d="M30 85 H160 L200 125 H340"/>
+        <path d="M30 175 H160 L200 135 H340"/>
+        <path d="M30 210 H180 L240 150 H340"/>
+
+        <!-- Right traces -->
+        <path d="M460 110 H560 L620 50 H770"/>
+        <path d="M460 125 H590 L630 85 H770"/>
+        <path d="M460 135 H590 L630 175 H770"/>
+        <path d="M460 150 H560 L620 210 H770"/>
+
+        <!-- Upper traces -->
+        <path d="M380 70 V20 H280"/>
+        <path d="M400 70 V15"/>
+        <path d="M420 70 V20 H520"/>
+
+        <!-- Lower traces -->
+        <path d="M380 190 V240 H280"/>
+        <path d="M400 190 V245"/>
+        <path d="M420 190 V240 H520"/>
+
+        <!-- LED connection -->
+        <path d="M590 125 H680 V130 H710"/>
+
+    </g>
+
+
+    <!-- ========================= -->
+    <!-- MICROCONTROLLER PINS      -->
+    <!-- ========================= -->
+
+    <g fill="#bda16a">
+
+        <!-- Left pins -->
+        <rect x="330" y="102" width="20" height="8"/>
+        <rect x="330" y="120" width="20" height="8"/>
+        <rect x="330" y="134" width="20" height="8"/>
+        <rect x="330" y="148" width="20" height="8"/>
+
+        <!-- Right pins -->
+        <rect x="450" y="102" width="20" height="8"/>
+        <rect x="450" y="120" width="20" height="8"/>
+        <rect x="450" y="134" width="20" height="8"/>
+        <rect x="450" y="148" width="20" height="8"/>
+
+        <!-- Upper pins -->
+        <rect x="376" y="60" width="8" height="20"/>
+        <rect x="396" y="60" width="8" height="20"/>
+        <rect x="416" y="60" width="8" height="20"/>
+
+        <!-- Lower pins -->
+        <rect x="376" y="180" width="8" height="20"/>
+        <rect x="396" y="180" width="8" height="20"/>
+        <rect x="416" y="180" width="8" height="20"/>
+
+    </g>
+
+
+    <!-- ========================= -->
+    <!-- MICROCONTROLLER BODY      -->
+    <!-- ========================= -->
+
+    <rect x="340" y="70"
+          width="120" height="120"
+          rx="5"
+          fill="#20292e"
+          stroke="#58666b"
+          stroke-width="2"/>
+
+    <rect x="347" y="77"
+          width="106" height="106"
+          rx="3"
+          fill="#151c20"
+          stroke="#344348"/>
+
+    <!-- Pin 1 indicator -->
+    <circle cx="357" cy="87" r="3"
+            fill="#89999b"/>
+
+    <!-- Chip markings -->
+    <g font-family="monospace"
+       text-anchor="middle">
+
+        <text x="400" y="119"
+              font-size="17"
+              font-weight="bold"
+              fill="#e0e8e6">
+            OCTAVI00
+        </text>
+
+        <text x="400" y="138"
+              font-size="11"
+              fill="#8ba49c">
+            EECS / MCU
+        </text>
+
+        <text x="400" y="155"
+              font-size="9"
+              fill="#617d75">
+            REV 1.0
+        </text>
+
+    </g>
+
+
+    <!-- ========================= -->
+    <!-- PCB CONTACT PADS          -->
+    <!-- ========================= -->
+
+    <g fill="#bda16a">
+
+        <circle cx="30" cy="50" r="5"/>
+        <circle cx="30" cy="85" r="5"/>
+        <circle cx="30" cy="175" r="5"/>
+        <circle cx="30" cy="210" r="5"/>
+
+        <circle cx="770" cy="50" r="5"/>
+        <circle cx="770" cy="85" r="5"/>
+        <circle cx="770" cy="175" r="5"/>
+        <circle cx="770" cy="210" r="5"/>
+
+    </g>
+
+
+    <!-- ========================= -->
+    <!-- ANIMATED SIGNALS          -->
+    <!-- ========================= -->
+
+    <g fill="#7dffae">
+
+        <circle r="4">
+            <animateMotion
+                path="M30 50 H180 L240 110 H340"
+                dur="2s"
+                repeatCount="indefinite"/>
+        </circle>
+
+        <circle r="3">
+            <animateMotion
+                path="M30 210 H180 L240 150 H340"
+                dur="3s"
+                repeatCount="indefinite"/>
+        </circle>
+
+        <circle r="4">
+            <animateMotion
+                path="M460 110 H560 L620 50 H770"
+                dur="2.5s"
+                repeatCount="indefinite"/>
+        </circle>
+
+        <circle r="3">
+            <animateMotion
+                path="M460 150 H560 L620 210 H770"
+                dur="3.2s"
+                repeatCount="indefinite"/>
+        </circle>
+
+        <circle r="3">
+            <animateMotion
+                path="M400 190 V245"
+                dur="1.5s"
+                repeatCount="indefinite"/>
+        </circle>
+
+    </g>
+
+
+    <!-- ========================= -->
+    <!-- STATUS LED                -->
+    <!-- ========================= -->
+
+    <g transform="translate(710 130)">
+
+        <!-- LED housing -->
+        <rect x="-15" y="-10"
+              width="30" height="20"
+              rx="3"
+              fill="#25322c"
+              stroke="#708477"/>
+
+        <!-- LED glow -->
+        <circle r="13"
+                fill="#39ff14"
+                filter="url(#glow)">
+
+            <animate
+                attributeName="opacity"
+                values="0.9;0.9;0;0;0.9"
+                keyTimes="0;0.45;0.5;0.95;1"
+                dur="1s"
+                repeatCount="indefinite"/>
+
+        </circle>
+
+        <!-- LED emitter -->
+        <circle r="6" fill="#39ff14">
+
+            <animate
+                attributeName="opacity"
+                values="1;1;0.12;0.12;1"
+                keyTimes="0;0.45;0.5;0.95;1"
+                dur="1s"
+                repeatCount="indefinite"/>
+
+        </circle>
+
+        <!-- LED silkscreen -->
+        <text y="27"
+              fill="#90a69a"
+              font-size="10"
+              font-family="monospace"
+              text-anchor="middle">
+            D1 / STATUS
+        </text>
+
+    </g>
+
+
+    <!-- ========================= -->
+    <!-- PCB SILKSCREEN            -->
+    <!-- ========================= -->
+
+    <g font-family="monospace"
+       font-size="10"
+       fill="#759389">
+
+        <text x="20" y="20">
+            PCB_REV_01
+        </text>
+
+        <text x="20" y="248">
+            SYSTEM ONLINE
+        </text>
+
+        <text x="780" y="248"
+              text-anchor="end">
+            HARDWARE // SOFTWARE
+        </text>
+
+    </g>
 
 </svg>
